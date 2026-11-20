@@ -1,0 +1,7 @@
+#!/bin/bash
+
+cd "$(dirname "$0")"
+
+javac Compresseur.java Match.java Trie.java Writing_tools.java
+
+java Compresseur "$@"
