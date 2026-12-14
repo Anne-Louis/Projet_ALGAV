@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Usage : ./decompresser <fichier_compresse.lzmw> <fichier_sortie>
+if [ "$#" -ne 2 ]; then
+    echo "Usage : $0 <fichier_compresse.lzmw> <fichier_sortie>" >&2
+    exit 1
+fi
+
+# Répertoire du script (on ne fait pas de cd : decompression.txt doit être écrit dans le répertoire courant,
+# et les chemins relatifs passés en argument doivent rester valides)
+DIR="$(cd "$(dirname "$0")" && pwd)"
+BUILD="$DIR/build"
+
+# Compilation uniquement si les .class sont absents ou plus vieux que les sources
+if [ ! -f "$BUILD/Decompresseur.class" ] || [ "$DIR/Decompresseur.java" -nt "$BUILD/Decompresseur.class" ] \
+   || [ "$DIR/Reading_tools.java" -nt "$BUILD/Reading_tools.class" ] \
+   || [ "$DIR/TrieDecompresseur.java" -nt "$BUILD/TrieDecompresseur.class" ]; then
+    mkdir -p "$BUILD"
+    javac -d "$BUILD" "$DIR/Decompresseur.java" "$DIR/Reading_tools.java" "$DIR/TrieDecompresseur.java" || exit 1
+fi
+
+exec java -cp "$BUILD" Decompresseur "$@"
