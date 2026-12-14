@@ -1,27 +1,12 @@
 import java.util.Arrays;
 
-/**
- * Trie utilisé par le décompresseur, uniquement pour le test « P·M ∈ D » (doublons).
- *
- * Même représentation compacte que le Trie du compresseur : 4 tableaux indexés par le numéro de nœud
- *   — character   : étiquette (octet) de l'arête qui mène au nœud
- *   — node_value  : code de l'entrée si le nœud est valide, -1 sinon
- *   — firstChild  : indice du premier fils (-1 si aucun)
- *   — nextBrother : indice du frère suivant (-1 si aucun)
- * soit 13 octets par nœud.
- *
- * Différences avec le Trie du compresseur :
- *   — les tableaux commencent petits et doublent à la demande (pas de réservation de 2^b nœuds d'un coup) ;
- *   — on manipule directement des indices de nœuds : le décompresseur garde le nœud de chaque code,
- *     ce qui permet de reprendre la descente au nœud de P sans repasser par la racine.
- */
 public class TrieDecompresseur {
 
     private byte[] character;
     private int[] node_value;
     private int[] firstChild;
     private int[] nextBrother;
-    private int trie_usage; // Nombre de nœuds utilisés (racine comprise)
+    private int trie_usage; 
 
     public static final int ROOT = 0;
 
@@ -40,7 +25,7 @@ public class TrieDecompresseur {
         Arrays.fill(nextBrother, -1);
         Arrays.fill(node_value, -1);
 
-        trie_usage = 1; // Juste ROOT
+        trie_usage = 1; 
 
         for (int v = 0; v < 256; v++) {
             int noeud = newNode((byte) v, ROOT);

@@ -15,11 +15,10 @@ public class Reading_tools {
     // Tampon de bits : les bits lus mais pas encore consommés sont dans les poids faibles de bit_acc.
     // On utilise un long (64 bits) : on y garde au plus 7 bits restants + 24 bits demandés, donc pas de débordement.
     private long bit_acc;
-    private int acc_size; // Nombre de bits valides dans bit_acc
+    private int acc_size; 
 
     private final int MAX_REPRESENTATION = 8;
 
-    // Stream (bufferisé : on ne lit jamais le disque bit par bit, ni même octet par octet)
     private final InputStream input;
 
     /**
@@ -46,7 +45,7 @@ public class Reading_tools {
         while (acc_size < w) {
             int octet = input.read();
             if (octet == -1) {
-                return -1; // Fin du fichier : pas assez de bits pour un code complet
+                return -1; //
             }
             bit_acc = (bit_acc << MAX_REPRESENTATION) | octet; // Le nouvel octet arrive dans les poids faibles
             acc_size += MAX_REPRESENTATION;

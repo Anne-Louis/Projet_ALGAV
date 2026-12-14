@@ -40,8 +40,8 @@ public class Decompresseur {
     // Dictionnaire : pour chaque code >= 256, sa position et sa longueur dans 'texte'
     private int[] entree_pos;
     private int[] entree_len;
-    private int[] code_vers_noeud; // Nœud du trie correspondant à chaque code
-    private int dict_length; // |D|
+    private int[] code_vers_noeud;
+    private int dict_length; 
 
     // Trie pour le test de doublon
     private TrieDecompresseur trie;
@@ -76,7 +76,7 @@ public class Decompresseur {
 
             // 2. Initialisation : D contient les 256 octets, P = ε
             initialisation();
-            int P_code = -1; // -1 représente ε (pas de phrase précédente)
+            int P_code = -1; // 
             int P_pos = 0;   // Position de P dans le texte reconstruit
             int P_len = 0;
 

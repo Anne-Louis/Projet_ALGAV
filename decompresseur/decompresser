@@ -6,12 +6,10 @@ if [ "$#" -ne 2 ]; then
     exit 1
 fi
 
-# Répertoire du script (on ne fait pas de cd : decompression.txt doit être écrit dans le répertoire courant,
-# et les chemins relatifs passés en argument doivent rester valides)
+# Répertoire du script
 DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$DIR/build"
 
-# Compilation uniquement si les .class sont absents ou plus vieux que les sources
 if [ ! -f "$BUILD/Decompresseur.class" ] || [ "$DIR/Decompresseur.java" -nt "$BUILD/Decompresseur.class" ] \
    || [ "$DIR/Reading_tools.java" -nt "$BUILD/Reading_tools.class" ] \
    || [ "$DIR/TrieDecompresseur.java" -nt "$BUILD/TrieDecompresseur.class" ]; then
